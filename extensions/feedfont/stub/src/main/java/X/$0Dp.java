@@ -1,7 +1,7 @@
 package X;
 
-/** X.0FG: app config lookup. */
-public final class $0FG {
+/** X.0Dp: app config lookup. */
+public abstract class $0Dp {
     public static int A01(int key, int fallback) {
         throw new UnsupportedOperationException();
     }

@@ -16,17 +16,17 @@ import com.moblica.common.xmob.ui.WindowManager;
 import app.fblite.extension.feedfont.OriginalRasterizer;
 
 /**
- * Replacement for Facebook Lite's server glyph rasterizer X.0ei (the build strips the "$" from class
+ * Replacement for Facebook Lite's server glyph rasterizer X.0eI (the build strips the "$" from class
  * names in package X, since Java cannot start a class name with a digit).
  *
  * The server sends each glyph as a box size plus vector outlines. This keeps the box, so line layout
  * does not change, and fills it with the system font. Icons (private use characters), color glyphs,
  * wide non-letter punctuation, and characters the system font lacks go to the app's own rasterizer.
  *
- * Only the constructor and A03 are called from outside. Names are for Facebook Lite 536.0.0.11.107.
+ * Only the constructor and A03 are called from outside. Names are for Facebook Lite 544.0.0.11.106.
  */
 @SuppressWarnings("unused")
-public final class $0ei {
+public final class $0eI {
     /**
      * The server font is Roboto with an em of about 0.755 x the glyph box height, measured from the
      * widths the server sends against Roboto's advances.
@@ -70,7 +70,7 @@ public final class $0ei {
     private static final float MIN_NARROW_SCALE_X = 0.82f;
     private static final android.util.SparseIntArray COLOR_GLYPHS = new android.util.SparseIntArray();
 
-    private final $0eT atlasHolder;
+    private final $0e3 atlasHolder;
     private final WindowManager windowManager;
     private final int boxHeight;
     private final int underlineY;
@@ -86,7 +86,7 @@ public final class $0ei {
     private final char[] one = new char[1];
     private OriginalRasterizer original;
 
-    public $0ei($0eT atlasHolder, WindowManager windowManager, int boxHeight, int unused1, int unused2,
+    public $0eI($0e3 atlasHolder, WindowManager windowManager, int boxHeight, int unused1, int unused2,
                 int underlineY, boolean bold, boolean unused3, boolean underline) {
         this.atlasHolder = atlasHolder;
         this.windowManager = windowManager;
@@ -104,7 +104,7 @@ public final class $0ei {
         linePaint.setStrokeWidth(Math.min(boxHeight / 18.0f, 3.0f));
     }
 
-    public final $1HK A03(byte[] data, char c) {
+    public final $17b A03(byte[] data, char c) {
         synchronized (lock) {
             if (data == null || data.length < 2) return null;
 
@@ -138,24 +138,24 @@ public final class $0ei {
 
             String text = c == ' ' ? " " : drawableText(c);
             if (c != ' ' && !drawsWell(c, text, cellWidth)) {
-                // X.0eh does not cache null and asks again on the next draw, so a glyph the original
+                // X.0eH does not cache null and asks again on the next draw, so a glyph the original
                 // could not draw yet shows up once it can, instead of a cached tofu box. If the original
                 // is gone for good, characters the system font has are still drawn with it.
-                $1HK glyph = rasterizeWithOriginal(data, c);
+                $17b glyph = rasterizeWithOriginal(data, c);
                 if (glyph != null || text == null || !OriginalRasterizer.unavailable()) return glyph;
             }
 
-            $1HH atlas;
-            $1HJ slot;
+            $17Y atlas;
+            $17a slot;
             synchronized (atlasHolder.A02) {
                 atlas = atlasHolder.A00;
                 slot = atlas != null ? atlas.A01(width, height) : null;
                 if (slot == null) {
                     // Same sizing as the original when the atlas is missing or full.
-                    int side = Math.max(windowManager.A0B, windowManager.A0A);
-                    int rows = (Math.min($0FG.A01(92, 8) * height, side) / height) * height;
-                    Integer flags = $0eT.A04;
-                    atlas = new $1HH(side, rows, atlasHolder.A03, flags != null ? flags : 0);
+                    int side = Math.max(windowManager.A0G, windowManager.A0F);
+                    int rows = (Math.min($0Dp.A01(92, 8) * height, side) / height) * height;
+                    Integer flags = $0e3.A04;
+                    atlas = new $17Y(side, rows, atlasHolder.A03, flags != null ? flags : 0);
                     atlasHolder.A00 = atlas;
                     slot = atlas.A01(width, height);
                     if (slot == null) return null;
@@ -170,7 +170,7 @@ public final class $0ei {
             if (c != ' ') drawChar(canvas, text, left, top, width, height, offsetY, leftBearing, rightBearing);
             if (underline) canvas.drawLine(left, top + underlineY, right, top + underlineY, linePaint);
             canvas.restore();
-            return new $1HK(atlas, slot);
+            return new $17b(atlas, slot);
         }
     }
 
@@ -300,12 +300,12 @@ public final class $0ei {
         return null;
     }
 
-    private $1HK rasterizeWithOriginal(byte[] data, char c) {
+    private $17b rasterizeWithOriginal(byte[] data, char c) {
         if (original == null) {
             original = OriginalRasterizer.create(args);
             if (original == null) return null;
         }
-        return ($1HK) original.rasterize(data, c);
+        return ($17b) original.rasterize(data, c);
     }
 
     /**
